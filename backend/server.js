@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -25,5 +26,8 @@ connectDB()
 app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Server is healthy' });
 });
+
+// Mount auth routes at /api/auth
+app.use('/api/auth', authRoutes);
 
 module.exports = app;
